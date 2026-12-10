@@ -122,7 +122,6 @@ h4 { font-size: 22px; line-height: 1.2; font-weight: 500; }
   color: var(--muted);
 }
 .sec-index .num { color: var(--accent-ink); }
-.sec-index .rule { display: block; width: 48px; height: 1px; background: var(--line); }
 
 .noise {
   position: fixed;
@@ -296,26 +295,6 @@ html[data-theme="light"] .nav-logo .logo-on-light { display: block; }
   text-transform: none;
   color: var(--heading);
   white-space: nowrap;
-}
-
-.hero-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.hero-note .dot {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border-radius: 99px;
-  background: var(--accent);
 }
 
 /* ===== Service ===== */
@@ -736,7 +715,6 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
   .hero-grid { gap: 0; }
   .hero-words { align-items: center; }
   .hero-title { font-size: clamp(56px, 22vw, 96px); text-align: center; }
-  .hero-note { justify-content: center; width: fit-content; margin: 22px auto 0; font-size: 11px; letter-spacing: .12em; }
 
   /* diensten */
   .service-left { max-width: 100%; }
