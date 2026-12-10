@@ -228,6 +228,7 @@ html[data-theme="light"] .nav-logo .logo-on-light { display: block; }
 .nav.is-scrolled .nav-links,
 .nav.is-scrolled .nav-cta { opacity: 0; width: 0; overflow: hidden; pointer-events: none; margin: 0; padding: 0; }
 .nav.is-scrolled .nav-status { opacity: 1; width: auto; margin-left: 14px; }
+.nav.is-scrolled .theme-switch { margin-left: 14px; }
 
 /* ===== Buttons ===== */
 .btn {
@@ -295,6 +296,26 @@ html[data-theme="light"] .nav-logo .logo-on-light { display: block; }
   text-transform: none;
   color: var(--heading);
   white-space: nowrap;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-note .dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 99px;
+  background: var(--accent);
 }
 
 /* ===== Service ===== */
@@ -368,6 +389,9 @@ html[data-theme="light"] .nav-logo .logo-on-light { display: block; }
 .socials svg { width: 100%; height: 100%; }
 
 .about-left .btn { margin-top: 40px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.btn.ghost { border-color: var(--line); color: var(--fg); }
+.btn.ghost:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
 /* ===== Projects ===== */
 .project-list { display: flex; flex-direction: column; gap: 96px; margin-top: 48px; }
@@ -529,37 +553,40 @@ html[data-theme="light"] .nav-logo .logo-on-light { display: block; }
 .contact-right { max-width: 760px; }
 .contact-right .section-head { margin-bottom: 40px; }
 
-.contact-form { display: flex; flex-direction: column; gap: 20px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.contact-form label { display: block; }
-.contact-form .label { display: block; margin-bottom: 10px; font-size: 14px; line-height: 21px; color: var(--accent-ink); }
-
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width: 100%;
-  font-family: "Inter", sans-serif;
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 19.2px;
-  color: var(--field-fg);
-  background: var(--field);
-  border: 0;
-  outline: none;
-  transition: box-shadow .2s ease;
+/* directe contactregels in plaats van een formulier */
+.contact-direct { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.contact-line {
+  display: grid;
+  grid-template-columns: 130px 1fr 26px;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
 }
-.contact-form input,
-.contact-form select { height: 43px; border-radius: 99px; padding: 0 20px; }
-.contact-form select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px; }
-.select-wrap { position: relative; }
-.select-chev { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--field-fg); pointer-events: none; }
-.contact-form textarea { height: 140px; border-radius: 20px; padding: 14px 20px; resize: none; }
-.contact-form ::placeholder { color: var(--placeholder); }
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus { box-shadow: 0 0 0 1px var(--accent); }
-
-.contact-form .submit { align-self: flex-start; margin-top: 10px; }
+.contact-line .label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-line .value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(22px, 3.4vw, 40px);
+  line-height: 1.1;
+  color: var(--heading);
+  transition: color .2s ease;
+}
+.contact-line .arrow {
+  width: 22px;
+  height: 22px;
+  justify-self: end;
+  color: var(--accent);
+  transition: transform .25s ease;
+}
+.contact-line:hover .value { color: var(--accent-ink); }
+.contact-line:hover .arrow { transform: translate(3px, -3px); }
 
 /* ===== Footer ===== */
 .footer { background: var(--footer-bg); color: var(--footer-fg); transition: background-color .4s ease; }
@@ -581,31 +608,37 @@ html[data-theme="light"] .nav-logo .logo-on-light { display: block; }
 .created-by .footer-logo { width: auto; height: 16px; border-radius: 0; object-fit: contain; }
 .created-by a { font-size: 14px; }
 
-/* ===== Theme switch ===== */
+/* ===== Theme switch (in de navigatie) ===== */
 .theme-switch {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  z-index: 30;
-  width: 40px;
-  height: 20px;
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 24px;
+  padding: 0;
   border-radius: 43px;
   border: 1.5px solid rgba(20, 20, 20, .6);
   background: var(--accent);
+  cursor: pointer;
   transition: background-color .4s ease;
+}
+/* groter raakvlak, ook makkelijk met de duim op de telefoon */
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
 }
 .theme-switch .knob {
   position: absolute;
   left: 3px;
   top: 3px;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 22px;
   background: #141414;
   transition: transform .35s cubic-bezier(.22,1,.36,1);
 }
 html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
+.theme-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ===== Reveal ===== */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
@@ -642,6 +675,8 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
   .nav-links { display: none; }
   .nav-cta { margin-left: auto; padding: 0 18px; }
   .nav.is-scrolled { width: auto; max-width: none; }
+  /* op mobiel alleen logo en schakelaar, anders wordt de balk te breed */
+  .nav.is-scrolled .nav-status { display: none; }
 
   .hero { height: auto; min-height: 0; padding: 130px 0 80px; }
   .hero-grid { grid-template-columns: 1fr; align-items: start; gap: 32px; padding: 0 20px; }
@@ -679,7 +714,6 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
 
   .contact-grid { grid-template-columns: 1fr; }
   .contact-right { max-width: 100%; }
-  .field-row { grid-template-columns: 1fr; }
 
   .footer-top { grid-template-columns: 1fr; gap: 28px; }
   .footer-col.center, .footer-col.right { align-items: flex-start; }
@@ -702,6 +736,7 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
   .hero-grid { gap: 0; }
   .hero-words { align-items: center; }
   .hero-title { font-size: clamp(56px, 22vw, 96px); text-align: center; }
+  .hero-note { justify-content: center; width: fit-content; margin: 22px auto 0; font-size: 11px; letter-spacing: .12em; }
 
   /* diensten */
   .service-left { max-width: 100%; }
@@ -713,6 +748,7 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
   .contact-info { grid-template-columns: 1fr; gap: 22px; margin-top: 32px; text-align: center; }
   .socials { justify-content: center; margin-top: 28px; }
   .about-left .btn { margin-top: 28px; }
+  .about-actions { justify-content: center; }
   .about-media {
     justify-self: center;
     width: 100%;
@@ -756,8 +792,10 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
 
   /* contact: knop in het midden */
   .contact-right .section-head { margin-bottom: 32px; }
-  .field-row { gap: 16px; }
-  .contact-form .submit { align-self: center; }
+  .contact-line { grid-template-columns: 1fr 24px; gap: 6px 12px; padding: 20px 0; }
+  .contact-line .label { grid-column: 1 / -1; }
+  .contact-line .value { font-size: clamp(20px, 5.6vw, 28px); }
+  .contact-line .arrow { width: 20px; height: 20px; }
 
   /* footer gecentreerd */
   .footer-inner { padding: 36px 20px 64px; }
@@ -769,7 +807,4 @@ html[data-theme="light"] .theme-switch .knob { transform: translateX(20px); }
 
   /* knop-dot boven de knop, zodat hij niet uit het midden hangt */
   .btn .dot { left: auto; right: -7px; bottom: auto; top: -7px; }
-
-  /* themaschakelaar uit de tekst houden */
-  .theme-switch { left: auto; right: 16px; bottom: 16px; transform: none; }
 }

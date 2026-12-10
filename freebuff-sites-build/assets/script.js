@@ -40,7 +40,7 @@ document.querySelectorAll('.accordion').forEach((group) => {
 const revealTargets = [
   '.section-head', '.acc-item', '.contact-info', '.about-left .btn',
   '.project-plate', '.testi-card', '.testi-stat', '.faq-accordion', '.blog-card',
-  '.btn-row', '.service-media', '.contact-form'
+  '.btn-row', '.service-media', '.contact-direct'
 ];
 document.querySelectorAll(revealTargets.join(',')).forEach((el) => el.classList.add('reveal'));
 
@@ -53,21 +53,3 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
 
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-/* ---------- Contact form (opens the mail app) ---------- */
-const form = document.getElementById('contactForm');
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const data = new FormData(form);
-  const get = (key) => (data.get(key) || '').toString().trim();
-  const service = get('service');
-  const subject = 'Bericht via portfolio' + (service ? ' — ' + service : '');
-  const body = [
-    'Naam: ' + get('name'),
-    'Email: ' + get('email'),
-    service ? 'Waarvoor: ' + service : '',
-    '',
-    get('message')
-  ].filter(Boolean).join('\n');
-  window.location.href = 'mailto:lukaesseling@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-});
