@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beheer — esseling.</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Inloggen -->
+<section class="wrap login" id="loginView" hidden>
+  <div class="card">
+    <p class="logo">esseling<span>.</span> beheer</p>
+    <h1>Inloggen</h1>
+    <p class="hint">Alleen voor jou. Met je e-mailadres en wachtwoord.</p>
+    <div class="msg" id="loginMsg"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">E-mailadres</label>
+        <input id="loginEmail" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Wachtwoord</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn-primary" type="submit" id="loginBtn">Inloggen</button>
+    </form>
+  </div>
+</section>
+
+<!-- Beheer -->
+<div class="wrap" id="appView" hidden>
+  <div class="top">
+    <p class="logo">esseling<span>.</span> beheer</p>
+    <div class="top-right">
+      <span id="whoami"></span>
+      <a href="/" target="_blank" rel="noopener">Bekijk site</a>
+      <button class="btn-ghost btn-small" id="logoutBtn" type="button">Uitloggen</button>
+    </div>
+  </div>
+
+  <div class="msg" id="appMsg"></div>
+
+  <div class="tabs">
+    <button class="tab is-active" data-tab="projects" type="button">Projecten</button>
+    <button class="tab" data-tab="texts" type="button">Teksten</button>
+  </div>
+
+  <!-- Projecten -->
+  <section id="tab-projects">
+    <div class="two-col">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+          <h2 style="margin:0">Projecten</h2>
+          <button class="btn-primary btn-small" id="newProjectBtn" type="button">+ Nieuw</button>
+        </div>
+        <div class="plist" id="projectList"></div>
+      </div>
+
+      <div class="card" id="editorCard" hidden>
+        <h2 id="editorTitle">Project</h2>
+        <form id="projectForm">
+          <div class="grid2">
+            <div class="field">
+              <label for="pBadge">Soort werk</label>
+              <select id="pBadge">
+                <option>Branding</option>
+                <option>Drukwerk</option>
+                <option>Beeld</option>
+                <option>Digitaal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pLayout">Foto-indeling</label>
+              <select id="pLayout">
+                <option value="row-1">Eén grote foto</option>
+                <option value="row-2">Twee naast elkaar</option>
+                <option value="row-3">Drie naast elkaar</option>
+                <option value="row-3-full">Drie naast elkaar, hele foto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pTitle">Naam van het project</label>
+            <input id="pTitle" type="text" maxlength="60" placeholder="Bijvoorbeeld: VinylVibes">
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn-ghost btn-small" id="suggestBtn" type="button">Verzin namen</button>
+              <span style="font-size:12px;color:var(--muted);align-self:center">op basis van de omschrijving</span>
+            </div>
+            <div class="names" id="nameSuggestions"></div>
+          </div>
+
+          <div class="field">
+            <label for="pDesc">Korte omschrijving (1–2 regels)</label>
+            <textarea id="pDesc" maxlength="300"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Foto's</label>
+            <p class="hint" style="margin:0 0 8px">Sleep of kies foto's. Ze worden verkleind voor de site.</p>
+            <label class="drop" id="dropZone">
+              <input id="fileInput" type="file" accept="image/*" multiple>
+              <span id="dropText">Kies foto's of sleep ze hier</span>
+            </label>
+            <div class="thumbrow" id="images" style="margin-top:12px"></div>
+          </div>
+
+          <div class="field">
+            <label>Logo-varianten (mag leeg blijven)</label>
+            <div class="thumbrow" id="logos"></div>
+            <div style="margin-top:10px">
+              <label class="drop" id="logoDrop">
+                <input id="logoInput" type="file" accept="image/*" multiple>
+                <span>Logo's toevoegen (max. 3)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" style="display:flex;align-items:center;gap:10px">
+            <input id="pPublished" type="checkbox" style="width:auto" checked>
+            <label for="pPublished" style="margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg)">Op de site tonen</label>
+          </div>
+
+          <div class="sticky-actions">
+            <button class="btn-danger btn-small" id="deleteBtn" type="button">Verwijderen</button>
+            <button class="btn-primary" type="submit" id="saveBtn">Opslaan</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="emptyCard">
+        <h2>Kies een project</h2>
+        <p class="hint" style="margin:0">Kies links een project om het te wijzigen, of maak een nieuw project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teksten -->
+  <section id="tab-texts" hidden>
+    <div class="card">
+      <h2>Teksten op de site</h2>
+      <p class="hint">Pas de teksten aan en klik daarna op opslaan. Een leeg veld laat de tekst op de site staan.</p>
+      <div id="textForm"></div>
+      <div class="sticky-actions">
+        <button class="btn-primary" id="saveTextsBtn" type="button">Teksten opslaan</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

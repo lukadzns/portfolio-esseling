@@ -42,14 +42,26 @@ const revealTargets = [
   '.project-plate', '.testi-card', '.testi-stat', '.faq-accordion', '.blog-card',
   '.btn-row', '.service-media', '.contact-direct'
 ];
-document.querySelectorAll(revealTargets.join(',')).forEach((el) => el.classList.add('reveal'));
 
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('in');
-    io.unobserve(entry.target);
+let io = null;
+
+function setupReveal() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+
+  document.querySelectorAll(revealTargets.join(',')).forEach((el) => {
+    el.classList.add('reveal');
+    io.observe(el);
   });
-}, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+}
 
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+setupReveal();
+
+// De werklijst kan later uit de database komen; start de reveal dan opnieuw.
+document.addEventListener('content:ready', setupReveal);
